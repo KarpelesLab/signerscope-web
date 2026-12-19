@@ -1,8 +1,14 @@
+<script setup lang="ts">
+import { useI18n } from '@/i18n'
+
+const { t, lp } = useI18n()
+</script>
+
 <template>
   <section class="nf wrap">
-    <p class="eyebrow">404 · no signal</p>
-    <h1>Nothing resonates at this address.</h1>
-    <RouterLink to="/" class="btn primary">Back to the home page</RouterLink>
+    <p class="eyebrow">{{ t.notFound.eyebrow }}</p>
+    <h1>{{ t.notFound.title }}</h1>
+    <RouterLink :to="lp('/')" class="btn primary">{{ t.notFound.back }}</RouterLink>
   </section>
 </template>
 

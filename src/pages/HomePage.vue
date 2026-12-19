@@ -1,67 +1,37 @@
 <script setup lang="ts">
 import { sponsors } from '@/site'
+import { useI18n } from '@/i18n'
 import SweepChart from '@/components/SweepChart.vue'
 import ExplainerVideo from '@/components/ExplainerVideo.vue'
+import RichText from '@/components/RichText'
 
-const steps = [
-  {
-    n: '01',
-    title: 'Slide it in',
-    body: 'The wallet goes into an open TEM cell: a metal septum held 20 mm above a ground plane, with tapered ramps at each end. It sets up a near-uniform field over an 80 × 80 mm test area, so the result barely depends on where the device lies.',
-  },
-  {
-    n: '02',
-    title: 'Sweep',
-    body: 'One button starts a scalar sweep from 800 to 1600 MHz in 5 MHz steps. A synthesizer drives the cell, a log detector measures what comes out the other side. No VNA, no cables, no probe to position.',
-  },
-  {
-    n: '03',
-    title: 'Read the verdict',
-    body: 'A tuned implant antenna absorbs energy at its resonance and leaves a narrow notch. Batteries, shields and the wallet’s own electronics only shift the sweep broadly. Green or red on the LED, details on the screen.',
-  },
-]
+const { t, lp } = useI18n()
 
-const rule = [
-  ['Baseline', 'wallet sweep − empty-cell sweep'],
-  ['Flatten', 'subtract a 200 MHz running median'],
-  ['Search', '1.00 – 1.45 GHz'],
-  ['Flag', 'notch ≥ 0.45 dB deep, 10 – 60 MHz wide'],
-  ['Confirm', 're-seat and sweep again; two notches within 15 MHz → red'],
-]
-
-const results = [
-  { label: 'Tampered, every placement and both orientations', value: '12 / 12 flagged', note: '0.79 – 1.02 dB at ~1171 MHz', bad: true },
-  { label: 'Genuine', value: '13 / 14 clean', note: 'at most 0.24 dB; one outlier did not repeat', bad: false },
-  { label: 'Re-seat and repeat', value: '8 / 8 · 0 / 10', note: 'tampered pairs confirmed · genuine pairs flagged', bad: false },
-]
-
-const timeline = [
-  { tag: 'rev 0.1', state: 'explored', title: 'Capacitive array + RF loop', body: 'A handheld with eight capacitive electrodes and a near-field loop for a NanoVNA. Set aside in favour of RF.' },
-  { tag: 'sim', state: 'done', title: 'Electrostatic & FDTD simulations', body: 'Floating copper behind the battery is invisible capacitively, but RF shows a narrow in-band absorption that plain copper does not.' },
-  { tag: '2026-10-18', state: 'done', title: 'First NanoVNA session', body: 'Resonance visible on a tampered unit, but only with the probe right over the antenna feed.' },
-  { tag: '2026-10-26', state: 'proof of concept', title: 'RF fixture kit', body: 'Slot line and open TEM cell. The TEM cell sees the tampered notch at every placement and in both orientations.' },
-  { tag: 'rev 0.2', state: 'built', title: 'Integrated TEM cell', body: 'The NanoVNA replaced by an on-board sweep: five boards built, with the synthesizer, detector, ADC, display and USB all working.' },
-  { tag: 'rev 0.3', state: 'next', title: 'RF layout refinements', body: 'A cleaner RF layout for a flat sweep across the whole band, so the detection rule runs on the device itself.' },
-  { tag: 'firmware', state: 'next', title: 'Detector firmware', body: 'Self-check, the detection rule, green/red verdict, signed updates and a HID interface for data collection.' },
-  { tag: 'goal', state: 'next', title: 'Every antenna, every profile', body: 'Detection of all antenna types, and a library of measured genuine wallet profiles so a device can be confirmed as an exact match or flagged as unknown.' },
-]
+// Text comes from the language catalogs, by position; only what isn't translated lives here.
+const resultBad = [true, false, false]
+// One state per timeline entry: the CSS class, and the key of its label in the catalogs.
+const timelineStates = [
+  { cls: 'explored', key: 'explored' },
+  { cls: 'done', key: 'done' },
+  { cls: 'done', key: 'done' },
+  { cls: 'proof-of-concept', key: 'poc' },
+  { cls: 'built', key: 'built' },
+  { cls: 'next', key: 'next' },
+  { cls: 'next', key: 'next' },
+  { cls: 'next', key: 'next' },
+] as const
 </script>
 
 <template>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="status"><span class="dot" />Proof of concept done · device in development</p>
-        <h1>Find the antenna that shouldn’t be there.</h1>
-        <p class="lede">
-          SignerScope is an open-hardware bench tool that checks a hardware wallet for a hidden
-          cellular implant. Slide the wallet in, press one button, and read the answer: a green or red
-          light, with the details on screen. Under the hood, it sweeps the LTE bands for the narrow
-          absorption notch a tuned implant antenna leaves behind.
-        </p>
+        <p class="status"><span class="dot" />{{ t.home.hero.status }}</p>
+        <h1>{{ t.home.hero.title }}</h1>
+        <p class="lede">{{ t.home.hero.lede }}</p>
         <div class="cta">
-          <RouterLink :to="{ path: '/', hash: '#how' }" class="btn primary">How it works</RouterLink>
-          <RouterLink :to="{ path: '/', hash: '#results' }" class="btn">See the results</RouterLink>
+          <RouterLink :to="lp('/#how')" class="btn primary">{{ t.home.hero.how }}</RouterLink>
+          <RouterLink :to="lp('/#results')" class="btn">{{ t.home.hero.results }}</RouterLink>
         </div>
       </div>
       <SweepChart class="hero-chart" />
@@ -71,21 +41,12 @@ const timeline = [
   <section id="threat" class="section">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">The threat</p>
-        <h2>A modem hidden in the shell.</h2>
+        <p class="eyebrow">{{ t.home.threat.eyebrow }}</p>
+        <h2>{{ t.home.threat.title }}</h2>
       </div>
       <div class="prose">
-        <p>
-          A supply-chain implant can add an LTE modem to a hardware wallet, giving an attacker a
-          covert channel out of the one device that is supposed to stay offline. To reach a cell
-          tower, that modem needs an antenna, and an antenna is a resonant structure that a genuine
-          unit does not have.
-        </p>
-        <p>
-          The wallet’s own copper (battery, ground plane, Bluetooth antenna, NFC coil) changes how
-          RF passes through it, but broadly and smoothly. A tuned antenna absorbs sharply at its
-          resonance. SignerScope looks for that difference.
-        </p>
+        <p>{{ t.home.threat.p1 }}</p>
+        <p>{{ t.home.threat.p2 }}</p>
       </div>
     </div>
     <div class="wrap">
@@ -95,11 +56,11 @@ const timeline = [
 
   <section id="how" class="section">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>No VNA, no cables, no positioning skill.</h2>
+      <p class="eyebrow">{{ t.home.how.eyebrow }}</p>
+      <h2>{{ t.home.how.title }}</h2>
       <ol class="steps">
-        <li v-for="s in steps" :key="s.n">
-          <span class="n mono">{{ s.n }}</span>
+        <li v-for="(s, i) in t.home.how.steps" :key="i">
+          <span class="n mono">{{ String(i + 1).padStart(2, '0') }}</span>
           <h3>{{ s.title }}</h3>
           <p>{{ s.body }}</p>
         </li>
@@ -107,13 +68,11 @@ const timeline = [
 
       <div class="rule">
         <div class="rule-head">
-          <p class="eyebrow">The detection rule</p>
-          <p class="rule-note">
-            Needs no reference wallet. Known-wallet profiles add a second check.
-          </p>
+          <p class="eyebrow">{{ t.home.how.ruleEyebrow }}</p>
+          <p class="rule-note">{{ t.home.how.ruleNote }}</p>
         </div>
         <dl>
-          <template v-for="[k, v] in rule" :key="k">
+          <template v-for="[k, v] in t.home.how.rule" :key="k">
             <dt class="mono">{{ k }}</dt>
             <dd>{{ v }}</dd>
           </template>
@@ -124,62 +83,30 @@ const timeline = [
 
   <section id="results" class="section">
     <div class="wrap">
-      <p class="eyebrow">First results</p>
-      <h2>One tampered unit, flagged every time.</h2>
-      <p class="lede">
-        NanoVNA captures through the TEM cell fixture, 2026-10-26: one genuine and one tampered
-        Ledger Nano X. The implant antenna’s own S11 confirms the feature: it resonates at
-        1156 – 1245 MHz depending on what surrounds it.
-      </p>
+      <p class="eyebrow">{{ t.home.results.eyebrow }}</p>
+      <h2>{{ t.home.results.title }}</h2>
+      <p class="lede">{{ t.home.results.lede }}</p>
       <div class="results">
-        <div v-for="r in results" :key="r.label" class="result">
-          <p class="value mono" :class="{ bad: r.bad }">{{ r.value }}</p>
+        <div v-for="(r, i) in t.home.results.items" :key="i" class="result">
+          <p class="value mono" :class="{ bad: resultBad[i] }">{{ r.value }}</p>
           <p class="label">{{ r.label }}</p>
           <p class="note">{{ r.note }}</p>
         </div>
       </div>
-      <p class="caveat">
-        These captures set the target for the device: a sweep from 800 to 1600 MHz with at most
-        0.05 dB of noise per point. The device will be characterised on many more units before
-        release.
-      </p>
+      <p class="caveat">{{ t.home.results.caveat }}</p>
     </div>
   </section>
 
   <section id="goal" class="section">
     <div class="wrap">
-      <p class="eyebrow">The goal</p>
-      <h2>Catch every implant. Confirm every genuine wallet.</h2>
-      <p class="lede">
-        Detect every known implant, and confirm that a genuine wallet is exactly what it claims to
-        be. To pass, an implant would have to hide its antenna and leave the wallet’s entire RF
-        profile unchanged.
-      </p>
+      <p class="eyebrow">{{ t.home.goal.eyebrow }}</p>
+      <h2>{{ t.home.goal.title }}</h2>
+      <p class="lede">{{ t.home.goal.lede }}</p>
       <ol class="layers">
-        <li>
-          <span class="n mono">Layer 1</span>
-          <h3>Detect any antenna</h3>
-          <p>
-            Look for antenna signatures in any device, with no reference needed. The aim is to
-            cover every antenna type, across every band an implant could use.
-          </p>
-        </li>
-        <li>
-          <span class="n mono">Layer 2</span>
-          <h3>Match the known profile</h3>
-          <p>
-            Compare the whole sweep against a library of measured genuine wallets. An exact match
-            confirms the device is what it claims to be; anything that doesn’t match is flagged as
-            unknown.
-          </p>
-        </li>
-        <li>
-          <span class="n mono">Always</span>
-          <h3>Stay up to date</h3>
-          <p>
-            The firmware takes signed updates, so detection keeps pace as new implants appear, and
-            the sweep hardware already covers 35 MHz to 4.4 GHz.
-          </p>
+        <li v-for="(l, i) in t.home.goal.layers" :key="i">
+          <span class="n mono">{{ l.n }}</span>
+          <h3>{{ l.title }}</h3>
+          <p>{{ l.body }}</p>
         </li>
       </ol>
     </div>
@@ -187,48 +114,41 @@ const timeline = [
 
   <section id="hardware" class="section">
     <div class="wrap">
-      <p class="eyebrow">The device</p>
-      <h2>A simple box anyone can use.</h2>
-      <p class="lede">
-        One button to start. A green or red LED you can read from across the room. A small screen for
-        the details. Inside, a single board is both the floor of the TEM cell and all of the
-        electronics.
-      </p>
+      <p class="eyebrow">{{ t.home.hardware.eyebrow }}</p>
+      <h2>{{ t.home.hardware.title }}</h2>
+      <p class="lede">{{ t.home.hardware.lede }}</p>
       <div class="boards">
         <figure>
-          <img src="/img/integrated_top.webp" alt="Top of the rev 0.3 board: the TEM cell ground plane with an 80 by 80 mm test area, start button, green and red LEDs and the LCD footprint" width="1100" height="1100" loading="lazy" />
-          <figcaption>Top: test area, button, LEDs and screen (rev 0.3 board)</figcaption>
+          <img src="/img/integrated_top.webp" :alt="t.home.hardware.topAlt" width="1100" height="1100" loading="lazy" />
+          <figcaption>{{ t.home.hardware.topCaption }}</figcaption>
         </figure>
         <figure>
-          <img src="/img/integrated_bottom.webp" alt="Underside of the rev 0.3 board with the RF synthesizer, log detector, ADC and Raspberry Pi Pico 2 module" width="1100" height="1100" loading="lazy" />
-          <figcaption>Underside: every part lives here</figcaption>
+          <img src="/img/integrated_bottom.webp" :alt="t.home.hardware.bottomAlt" width="1100" height="1100" loading="lazy" />
+          <figcaption>{{ t.home.hardware.bottomCaption }}</figcaption>
         </figure>
       </div>
       <dl class="specs">
-        <dt>Board</dt>
-        <dd>200 × 216 mm, 4 layers. RF crosses through fenced vias, so there are no cables.</dd>
-        <dt>Signal chain</dt>
-        <dd>ADF4351 synthesizer → 10 dB pad → cell → 6 dB pad → AD8318 log detector → ADS1115 16-bit ADC</dd>
-        <dt>Control</dt>
-        <dd>Raspberry Pi Pico 2 (RP2350), 2″ LCD, green and red LEDs, one button, USB power and updates</dd>
-        <dt>Cell</dt>
-        <dd>Septum plate and ramps are separate PCBs on 20 mm nylon spacers</dd>
-        <dt>Hackable</dt>
-        <dd>Optional SMA ports to use the cell with a NanoVNA, a second synthesizer output, spare GPIO and ADC lines, test points on every RF block</dd>
+        <template v-for="[k, v] in t.home.hardware.specs" :key="k">
+          <dt>{{ k }}</dt>
+          <dd>{{ v }}</dd>
+        </template>
       </dl>
     </div>
   </section>
 
   <section id="status" class="section">
     <div class="wrap">
-      <p class="eyebrow">Status</p>
-      <h2>Where the project stands.</h2>
+      <p class="eyebrow">{{ t.home.status.eyebrow }}</p>
+      <h2>{{ t.home.status.title }}</h2>
       <ol class="timeline">
-        <li v-for="t in timeline" :key="t.tag" :class="t.state.replace(/ /g, '-')">
-          <span class="tag mono">{{ t.tag }}</span>
+        <li v-for="(e, i) in t.home.status.timeline" :key="i" :class="timelineStates[i]?.cls">
+          <span class="tag mono">{{ e.tag }}</span>
           <div>
-            <h3>{{ t.title }} <span class="state mono">{{ t.state }}</span></h3>
-            <p>{{ t.body }}</p>
+            <h3>
+              {{ e.title }}
+              <span v-if="timelineStates[i]" class="state mono">{{ t.home.status.states[timelineStates[i].key] }}</span>
+            </h3>
+            <p>{{ e.body }}</p>
           </div>
         </li>
       </ol>
@@ -237,15 +157,14 @@ const timeline = [
 
   <section id="backers" class="section">
     <div class="wrap">
-      <p class="eyebrow">Sponsors</p>
-      <h2>Implants are an ecosystem problem.</h2>
+      <p class="eyebrow">{{ t.home.backers.eyebrow }}</p>
+      <h2>{{ t.home.backers.title }}</h2>
       <p class="lede">
-        A supply-chain implant threatens every hardware wallet maker and every user, whatever the
-        brand. Turning the proof of concept into a device anyone can buy costs real money:
-        prototype runs, RF test equipment, certification for the EU and US markets, and a
-        reference library of every wallet and signer on the market, in every hardware revision.
-        Our sponsors make that possible, and we are looking for more. Wallet makers are welcome to
-        <RouterLink to="/support#makers">send their devices</RouterLink>.
+        <RichText :text="t.home.backers.lede">
+          <template #link="{ text }">
+            <RouterLink :to="lp('/support#makers')">{{ text }}</RouterLink>
+          </template>
+        </RichText>
       </p>
       <ul class="backers">
         <li v-for="s in sponsors" :key="s.name">
@@ -255,29 +174,24 @@ const timeline = [
               <img :src="s.logoLight" :alt="s.name" width="640" height="288" loading="lazy" />
             </picture>
           </a>
-          <span v-if="s.note" class="backer-note mono">{{ s.note }}</span>
+          <span v-if="s.note" class="backer-note mono">{{ t.sponsorNotes[s.note] }}</span>
         </li>
         <li class="become">
-          <RouterLink to="/support">
+          <RouterLink :to="lp('/support')">
             <span class="plus" aria-hidden="true">+</span>
-            <span>Become a sponsor</span>
+            <span>{{ t.home.backers.become }}</span>
           </RouterLink>
         </li>
       </ul>
-      <p class="independence">
-        Sponsors fund the work; they have no say in how SignerScope works or in what it reports.
-      </p>
+      <p class="independence">{{ t.common.independence }}</p>
     </div>
   </section>
 
   <section class="section join">
     <div class="wrap join-box">
       <div>
-        <h2>Open hardware, once the design is final.</h2>
-        <p class="lede small">
-          Schematics, firmware, captures and test notes will be published once testing is complete
-          and the board design is frozen.
-        </p>
+        <h2>{{ t.home.open.title }}</h2>
+        <p class="lede small">{{ t.home.open.lede }}</p>
       </div>
     </div>
   </section>

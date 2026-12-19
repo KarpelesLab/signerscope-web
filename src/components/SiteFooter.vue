@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { site } from '@/site'
+import { useI18n } from '@/i18n'
 import BrandMark from './BrandMark.vue'
 
+const { t, lp } = useI18n()
 const year = new Date().getFullYear()
 </script>
 
@@ -12,14 +14,12 @@ const year = new Date().getFullYear()
         <BrandMark />
         <span>{{ site.name }}</span>
       </div>
-      <p class="note">
-        Proof of concept complete; the SignerScope device is in development.
-      </p>
+      <p class="note">{{ t.footer.note }}</p>
       <div class="links">
-        <RouterLink to="/about">About</RouterLink>
-        <RouterLink to="/support" class="support">Support the project →</RouterLink>
+        <RouterLink :to="lp('/about')">{{ t.footer.about }}</RouterLink>
+        <RouterLink :to="lp('/support')" class="support">{{ t.footer.support }}</RouterLink>
       </div>
-      <p class="legal">© {{ year }} {{ site.company.name }}, {{ site.company.city }}</p>
+      <p class="legal">© {{ year }} {{ site.company.name }}, {{ t.common.city }}</p>
     </div>
   </footer>
 </template>

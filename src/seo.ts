@@ -1,10 +1,22 @@
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
-import { explainer, pageTitle, site, sponsors } from './site'
+import {
+  barePath,
+  defaultLocale,
+  localeOf,
+  localePath,
+  locales,
+  messagesFor,
+  pageMeta,
+  type Locale,
+  type Messages,
+} from './i18n'
+import { explainer, site, sponsors } from './site'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-function jsonLd() {
+function jsonLd(locale: Locale, m: Messages) {
+  const home = site.url + localePath(locale, '/')
   const org = {
     '@type': 'Organization',
     '@id': `${site.url}/#org`,
@@ -24,18 +36,17 @@ function jsonLd() {
       org,
       {
         '@type': 'WebSite',
-        '@id': `${site.url}/#website`,
-        url: `${site.url}/`,
+        '@id': `${home}#website`,
+        url: home,
         name: site.name,
-        description: site.description,
+        description: m.meta.pages.home.description,
         publisher: { '@id': `${site.url}/#org` },
-        inLanguage: 'en',
+        inLanguage: locale,
       },
       ...explainer.videos.map((v) => ({
         '@type': 'VideoObject',
         name: v.title,
-        description:
-          'How a tampered hardware wallet with a hidden LTE modem can leak its recovery phrase, PIN and screens to an attacker.',
+        description: m.meta.videoDescription,
         inLanguage: v.lang,
         thumbnailUrl: site.url + v.poster,
         contentUrl: site.url + v.src,
@@ -50,9 +61,12 @@ function jsonLd() {
 
 // Head tags for one route, injected into the static HTML at build time.
 export function headTags(route: RouteLocationNormalizedLoaded) {
-  const title = pageTitle(route.meta.title)
-  const description = route.meta.description ?? site.description
-  const url = site.url + route.path
+  const locale = localeOf(route)
+  const m = messagesFor(locale)
+  const { title, description } = pageMeta(m, route.name)
+  const bare = barePath(route)
+  const urlFor = (l: Locale) => site.url + localePath(l, bare)
+  const url = urlFor(locale)
   const image = site.url + site.ogImage
   const tags = [
     `<title>${esc(title)}</title>`,
@@ -65,6 +79,8 @@ export function headTags(route: RouteLocationNormalizedLoaded) {
   } else {
     tags.push(
       `<link rel="canonical" href="${url}" />`,
+      ...locales.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${urlFor(l.code)}" />`),
+      `<link rel="alternate" hreflang="x-default" href="${urlFor(defaultLocale)}" />`,
       '<meta name="robots" content="index, follow, max-image-preview:large" />',
     )
   }
@@ -79,13 +95,16 @@ export function headTags(route: RouteLocationNormalizedLoaded) {
     '<meta property="og:image:type" content="image/png" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    `<meta property="og:image:alt" content="${esc(site.name + ': ' + site.tagline)}" />`,
-    '<meta property="og:locale" content="en_US" />',
+    `<meta property="og:image:alt" content="${esc(site.name + ': ' + m.meta.tagline)}" />`,
+    ...locales.map(
+      (l) =>
+        `<meta property="og:locale${l.code === locale ? '' : ':alternate'}" content="${l.og}" />`,
+    ),
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
   )
-  if (route.name === 'home') tags.push(jsonLd())
+  if (route.name === 'home') tags.push(jsonLd(locale, m))
   return tags.join('\n    ')
 }

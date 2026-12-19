@@ -1,13 +1,22 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { explainer } from '@/site'
+import { defaultLocale, useI18n } from '@/i18n'
+import RichText from './RichText'
 
+const { locale, t } = useI18n()
 const videos = explainer.videos
-const lang = ref(videos[0]!.lang)
+// Start with the narration that matches the page language.
+const lang = ref(videos.find((v) => v.lang === locale.value)?.lang ?? videos[0]!.lang)
 const current = computed(() => videos.find((v) => v.lang === lang.value) ?? videos[0]!)
+watch(locale, (l) => {
+  if (videos.some((v) => v.lang === l)) lang.value = l
+})
 
-// The prerendered page shows English; switch to the visitor's language once in the browser.
+// The English page serves everyone else too (there are more narrations than site languages):
+// there, switch to the visitor's language once in the browser.
 onMounted(() => {
+  if (locale.value !== defaultLocale) return
   for (const l of navigator.languages ?? [navigator.language]) {
     const match = videos.find((v) => l.toLowerCase().startsWith(v.lang))
     if (match) {
@@ -20,7 +29,7 @@ onMounted(() => {
 
 <template>
   <figure class="explainer">
-    <div class="langs" role="tablist" aria-label="Narration language">
+    <div class="langs" role="tablist" :aria-label="t.video.narration">
       <button
         v-for="v in videos"
         :key="v.lang"
@@ -52,8 +61,11 @@ onMounted(() => {
     <figcaption>
       <span :lang="current.lang">{{ current.title }}</span>
       <span class="credit">
-        Animation by
-        <a :href="explainer.creditUrl" target="_blank" rel="noopener">{{ explainer.credit }}</a>
+        <RichText :text="t.video.credit">
+          <template #link="{ text }">
+            <a :href="explainer.creditUrl" target="_blank" rel="noopener">{{ text }}</a>
+          </template>
+        </RichText>
       </span>
     </figcaption>
   </figure>

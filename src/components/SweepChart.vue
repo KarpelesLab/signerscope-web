@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from '@/i18n'
+
+const { t } = useI18n()
+
 // Illustrative residual sweep: wallet minus empty cell, minus a running median.
 // Shapes follow the 2026-10-26 TEM cell captures (tampered Nano X: ~1 dB, ~40 MHz wide
 // notch at 1171 MHz; genuine: within ~0.2 dB). The noise is synthetic.
@@ -43,12 +47,8 @@ const yTicks = [0, -0.5, -1]
 <template>
   <figure class="chart">
     <svg :viewBox="`0 0 ${W} ${H}`" role="img" aria-labelledby="sweep-title sweep-desc">
-      <title id="sweep-title">Residual transmission through the TEM cell</title>
-      <desc id="sweep-desc">
-        Two sweeps from 800 to 1600 MHz. The genuine wallet stays flat within about 0.2 dB. The
-        tampered wallet shows a notch about 1 dB deep at 1171 MHz, inside the 1.0 to 1.45 GHz search
-        window and below the 0.45 dB threshold.
-      </desc>
+      <title id="sweep-title">{{ t.chart.title }}</title>
+      <desc id="sweep-desc">{{ t.chart.desc }}</desc>
 
       <rect
         :x="x(1000)"
@@ -57,7 +57,7 @@ const yTicks = [0, -0.5, -1]
         :height="H - pad.t - pad.b"
         class="window"
       />
-      <text :x="x(1000) + 8" :y="pad.t + 16" class="label">search window</text>
+      <text :x="x(1000) + 8" :y="pad.t + 16" class="label">{{ t.chart.window }}</text>
 
       <g class="grid">
         <line v-for="t in yTicks" :key="'y' + t" :x1="pad.l" :x2="W - pad.r" :y1="y(t)" :y2="y(t)" />
@@ -83,9 +83,9 @@ const yTicks = [0, -0.5, -1]
       </g>
     </svg>
     <figcaption>
-      <span class="key"><i class="sw genuine" />genuine</span>
-      <span class="key"><i class="sw tampered" />tampered</span>
-      <span class="unit">residual |S21|, dB · MHz</span>
+      <span class="key"><i class="sw genuine" />{{ t.chart.genuine }}</span>
+      <span class="key"><i class="sw tampered" />{{ t.chart.tampered }}</span>
+      <span class="unit">{{ t.chart.unit }}</span>
     </figcaption>
   </figure>
 </template>

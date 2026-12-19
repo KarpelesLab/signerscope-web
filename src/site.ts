@@ -1,20 +1,18 @@
-// Central place for links and facts that appear across the site.
+// Central place for links and facts that appear across the site. Translatable text lives in
+// src/i18n; entries here carry a key into the catalogs where they need a label.
 export const site = {
   name: 'SignerScope',
   url: 'https://signerscope.com',
-  tagline: 'Find the antenna that shouldn’t be there',
-  description:
-    'SignerScope is an open-hardware RF detector that finds hidden cellular spy implants in hardware wallets. A TEM cell sweep flags the absorption notch of an implanted LTE antenna.',
   // Bump ?v= after changing the image so social networks fetch it again.
   ogImage: '/og.png?v=2',
   sponsorUrl: 'https://github.com/sponsors/KarpelesLab',
   contacts: [
-    { label: 'X', handle: '@MagicalTux', url: 'https://x.com/MagicalTux', note: 'Direct message' },
-    { label: 'Telegram', handle: '@mkarpeles', url: 'https://t.me/mkarpeles', note: 'Message' },
-    { label: 'Email', handle: 'mark@klb.jp', url: 'mailto:mark@klb.jp?subject=SignerScope', note: 'Write' },
+    { label: 'X', handle: '@MagicalTux', url: 'https://x.com/MagicalTux', note: 'x' },
+    { label: 'Telegram', handle: '@mkarpeles', url: 'https://t.me/mkarpeles', note: 'telegram' },
+    { label: 'Email', handle: 'mark@klb.jp', url: 'mailto:mark@klb.jp?subject=SignerScope', note: 'email' },
   ],
   themeColor: '#0c1110',
-  company: { name: 'Karpeles Lab Inc.', city: 'Tokyo', country: 'JP', countryName: 'Japan' },
+  company: { name: 'Karpeles Lab Inc.', city: 'Tokyo', country: 'JP' },
   founder: { name: 'Mark Karpeles', x: 'https://x.com/MagicalTux' },
 } as const
 
@@ -24,7 +22,8 @@ export interface Sponsor {
   // Monochrome logotypes per the sponsor's brand rules: dark logo on light, light logo on dark.
   logoLight: string
   logoDark: string
-  note?: string
+  // Key into sponsorNotes in the language catalogs.
+  note?: 'first'
 }
 
 export const sponsors: Sponsor[] = [
@@ -33,7 +32,7 @@ export const sponsors: Sponsor[] = [
     url: 'https://onekey.so/',
     logoLight: '/partners/onekey-black.svg?v=1',
     logoDark: '/partners/onekey-white.svg?v=1',
-    note: 'First sponsor',
+    note: 'first',
   },
 ]
 
@@ -62,28 +61,4 @@ export const explainer = {
     src: `/video/implant-explainer.${v.lang}.mp4?v=1`,
     poster: `/video/poster.${v.lang}.webp?v=1`,
   })) as ExplainerVideo[],
-}
-
-// What sponsorship pays for (shown on /support and /sponsor-intro).
-export const fundingNeeds = [
-  {
-    title: 'Prototype runs',
-    body: 'Board fabrication and assembly for each revision, plus the cell parts, until the design is final.',
-  },
-  {
-    title: 'Test equipment',
-    body: 'RF instruments to characterise the on-board sweep and check every unit against a known reference.',
-  },
-  {
-    title: 'Every wallet, every revision',
-    body: 'Confirming a genuine wallet needs its measured profile, so the library needs every wallet and signer on the market, in every hardware revision, plus tampered samples.',
-  },
-  {
-    title: 'Certification',
-    body: 'EMC and radio compliance testing for CE marking in the EU and FCC authorisation in the US, so the device can be sold.',
-  },
-]
-
-export function pageTitle(title?: string) {
-  return title ? `${title} · ${site.name}` : `${site.name}: hardware wallet spy implant detector`
 }

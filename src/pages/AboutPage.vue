@@ -1,50 +1,35 @@
 <script setup lang="ts">
 import { explainer, site } from '@/site'
+import { useI18n } from '@/i18n'
 import ContactList from '@/components/ContactList.vue'
+import RichText from '@/components/RichText'
 
-const principles = [
-  {
-    title: 'Independent',
-    body: 'Sponsors fund the work; they have no say in how SignerScope works or in what it reports.',
-  },
-  {
-    title: 'Device-agnostic',
-    body: 'SignerScope looks for antennas that shouldn’t be there, in any wallet or signer, whoever made it.',
-  },
-  {
-    title: 'Open once it’s final',
-    body: 'Schematics, firmware and test data will be published as open hardware once the design is frozen.',
-  },
-]
+const { t, lp } = useI18n()
 </script>
 
 <template>
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">About</p>
-      <h1>Who builds SignerScope.</h1>
-      <p class="lede">
-        SignerScope is a project of {{ site.company.name }}, based in {{ site.company.city }},
-        {{ site.company.countryName }}. It exists because supply-chain implants are a threat to
-        every hardware wallet owner, and owners need a simple way to check their own device.
-      </p>
+      <p class="eyebrow">{{ t.about.eyebrow }}</p>
+      <h1>{{ t.about.title }}</h1>
+      <p class="lede">{{ t.about.lede }}</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Founder</p>
+        <p class="eyebrow">{{ t.about.founderEyebrow }}</p>
         <h2>{{ site.founder.name }}</h2>
       </div>
       <div class="prose">
+        <p>{{ t.about.founderP1 }}</p>
         <p>
-          Mark is a long-standing and well-known figure in the crypto world, based in Tokyo. He
-          leads SignerScope, from the RF measurements and the hardware design to the firmware.
-        </p>
-        <p>
-          Follow the project and reach Mark on
-          <a :href="site.founder.x" target="_blank" rel="noopener">X (@MagicalTux)</a>.
+          <RichText :text="t.about.founderP2">
+            <template #link="{ text }">
+              <a :href="site.founder.x" target="_blank" rel="noopener">{{ text }}</a>
+            </template>
+          </RichText>
         </p>
       </div>
     </div>
@@ -53,15 +38,15 @@ const principles = [
   <section class="section">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Company</p>
+        <p class="eyebrow">{{ t.about.companyEyebrow }}</p>
         <h2>{{ site.company.name }}</h2>
       </div>
       <dl class="facts">
-        <dt>Location</dt>
-        <dd>{{ site.company.city }}, {{ site.company.countryName }}</dd>
-        <dt>Project</dt>
-        <dd>SignerScope, a detector for spy implants in hardware wallets</dd>
-        <dt>Contact</dt>
+        <dt>{{ t.about.location }}</dt>
+        <dd>{{ t.about.locationValue }}</dd>
+        <dt>{{ t.about.project }}</dt>
+        <dd>{{ t.about.projectValue }}</dd>
+        <dt>{{ t.common.contact }}</dt>
         <dd><a href="mailto:mark@klb.jp?subject=SignerScope">mark@klb.jp</a></dd>
       </dl>
     </div>
@@ -69,26 +54,31 @@ const principles = [
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Principles</p>
-      <h2>How we work.</h2>
+      <p class="eyebrow">{{ t.about.principlesEyebrow }}</p>
+      <h2>{{ t.about.principlesTitle }}</h2>
       <ul class="grid">
-        <li v-for="p in principles" :key="p.title">
+        <li v-for="(p, i) in t.about.principles" :key="i">
           <h3>{{ p.title }}</h3>
           <p>{{ p.body }}</p>
         </li>
       </ul>
       <p class="credits">
-        Explainer animation by
-        <a :href="explainer.creditUrl" target="_blank" rel="noopener">{{ explainer.credit }}</a>.
-        Funded with the help of our <RouterLink :to="{ path: '/', hash: '#backers' }">sponsors</RouterLink>.
+        <RichText :text="t.about.credits">
+          <template #credit="{ text }">
+            <a :href="explainer.creditUrl" target="_blank" rel="noopener">{{ text }}</a>
+          </template>
+          <template #sponsors="{ text }">
+            <RouterLink :to="lp('/#backers')">{{ text }}</RouterLink>
+          </template>
+        </RichText>
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>Get in touch.</h2>
+      <p class="eyebrow">{{ t.common.contact }}</p>
+      <h2>{{ t.about.contactTitle }}</h2>
       <ContactList />
     </div>
   </section>

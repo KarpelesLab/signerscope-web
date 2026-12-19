@@ -1,61 +1,22 @@
 <script setup lang="ts">
-import { fundingNeeds, site } from '@/site'
+import { site } from '@/site'
+import { useI18n } from '@/i18n'
 import ContactList from '@/components/ContactList.vue'
 import BackerLogos from '@/components/BackerLogos.vue'
+import RichText from '@/components/RichText'
 
-const steps = [
-  {
-    title: 'Get in touch',
-    body: 'Message Mark on X, Telegram or by email. Tell us who you are and what kind of support you have in mind.',
-  },
-  {
-    title: 'Agree on the form',
-    body: 'One-off or recurring, any size. We work out together what fits your organisation.',
-  },
-  {
-    title: 'Contribute',
-    body: 'Through GitHub Sponsors, in crypto (we send you an address on request), or on invoice.',
-  },
-  {
-    title: 'Send your logo',
-    body: 'SVG preferred, with a light and a dark (or monochrome) version, plus the link you want it to point to.',
-  },
-  {
-    title: 'Get listed',
-    body: 'Your logo appears with the other sponsors on signerscope.com, unless you prefer to stay anonymous.',
-  },
-]
-
-const benefits = [
-  {
-    title: 'Your name on the project',
-    body: 'Logo and link in the sponsor sections of signerscope.com, if you wish to be named.',
-  },
-  {
-    title: 'Your devices in the library',
-    body: 'Wallet makers can send every model and hardware revision they ship, so their customers can confirm that a genuine unit matches the design exactly.',
-  },
-  {
-    title: 'A safer ecosystem',
-    body: 'An implant found in one brand’s device damages trust in all of them. A detector anyone can use protects every maker and every user.',
-  },
-]
+const { t, lp } = useI18n()
 </script>
 
 <template>
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Sponsor introduction</p>
-      <h1>Sponsoring SignerScope</h1>
-      <p class="lede">
-        SignerScope is a simple bench device that detects hidden antennas, the tell-tale sign of a
-        cellular spy implant, in any hardware wallet or signer. Slide the device in, press one
-        button, read a green or red light. The proof of concept is done; we are now building the
-        device and need sponsors to bring it to market.
-      </p>
+      <p class="eyebrow">{{ t.sponsorIntro.eyebrow }}</p>
+      <h1>{{ t.sponsorIntro.title }}</h1>
+      <p class="lede">{{ t.sponsorIntro.lede }}</p>
       <div class="cta">
-        <a href="#contact" class="btn primary">Talk to us</a>
-        <RouterLink :to="{ path: '/', hash: '#threat' }" class="btn">Watch the explainer</RouterLink>
+        <a href="#contact" class="btn primary">{{ t.sponsorIntro.talk }}</a>
+        <RouterLink :to="lp('/#threat')" class="btn">{{ t.sponsorIntro.watch }}</RouterLink>
       </div>
     </div>
   </section>
@@ -63,30 +24,22 @@ const benefits = [
   <section class="section">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Why it matters</p>
-        <h2>Implants are an ecosystem problem.</h2>
+        <p class="eyebrow">{{ t.sponsorIntro.whyEyebrow }}</p>
+        <h2>{{ t.sponsorIntro.whyTitle }}</h2>
       </div>
       <div class="prose">
-        <p>
-          A supply-chain implant adds a cellular modem to a hardware wallet and quietly sends its
-          secrets out over the mobile network. It threatens every maker and every user, whatever
-          the brand.
-        </p>
-        <p>
-          SignerScope works in two layers: it looks for antenna signatures in any device, and it
-          compares the whole device against measured profiles of genuine wallets. A match confirms
-          the device is what it claims to be; anything else is flagged.
-        </p>
+        <p>{{ t.sponsorIntro.whyP1 }}</p>
+        <p>{{ t.sponsorIntro.whyP2 }}</p>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">What your sponsorship funds</p>
-      <h2>From proof of concept to a certified device.</h2>
+      <p class="eyebrow">{{ t.sponsorIntro.fundsEyebrow }}</p>
+      <h2>{{ t.sponsorIntro.fundsTitle }}</h2>
       <ul class="grid needs">
-        <li v-for="n in fundingNeeds" :key="n.title">
+        <li v-for="(n, i) in t.fundingNeeds" :key="i">
           <h3>{{ n.title }}</h3>
           <p>{{ n.body }}</p>
         </li>
@@ -96,26 +49,24 @@ const benefits = [
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">What sponsors get</p>
-      <h2>Visibility, and a detector that protects everyone.</h2>
+      <p class="eyebrow">{{ t.sponsorIntro.benefitsEyebrow }}</p>
+      <h2>{{ t.sponsorIntro.benefitsTitle }}</h2>
       <ul class="grid">
-        <li v-for="b in benefits" :key="b.title">
+        <li v-for="(b, i) in t.sponsorIntro.benefits" :key="i">
           <h3>{{ b.title }}</h3>
           <p>{{ b.body }}</p>
         </li>
       </ul>
-      <p class="independence">
-        Sponsors fund the work; they have no say in how SignerScope works or in what it reports.
-      </p>
+      <p class="independence">{{ t.common.independence }}</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>Five steps.</h2>
+      <p class="eyebrow">{{ t.sponsorIntro.stepsEyebrow }}</p>
+      <h2>{{ t.sponsorIntro.stepsTitle }}</h2>
       <ol class="steps">
-        <li v-for="(s, i) in steps" :key="s.title">
+        <li v-for="(s, i) in t.sponsorIntro.steps" :key="i">
           <span class="n mono">{{ String(i + 1).padStart(2, '0') }}</span>
           <div>
             <h3>{{ s.title }}</h3>
@@ -124,25 +75,30 @@ const benefits = [
         </li>
       </ol>
       <p class="alt">
-        Prefer to give as an individual? <a :href="site.sponsorUrl" target="_blank" rel="noopener">GitHub Sponsors</a>
-        takes monthly or one-time contributions by card, and every option is on the
-        <RouterLink to="/support">support page</RouterLink>.
+        <RichText :text="t.sponsorIntro.alt">
+          <template #github="{ text }">
+            <a :href="site.sponsorUrl" target="_blank" rel="noopener">{{ text }}</a>
+          </template>
+          <template #support="{ text }">
+            <RouterLink :to="lp('/support')">{{ text }}</RouterLink>
+          </template>
+        </RichText>
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Current sponsors</p>
+      <p class="eyebrow">{{ t.common.currentSponsors }}</p>
       <BackerLogos />
     </div>
   </section>
 
   <section id="contact" class="section">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>Talk to Mark directly.</h2>
-      <p class="lede">Reach out on whichever channel you prefer.</p>
+      <p class="eyebrow">{{ t.common.contact }}</p>
+      <h2>{{ t.common.talkToMark }}</h2>
+      <p class="lede">{{ t.sponsorIntro.contactLede }}</p>
       <ContactList />
     </div>
   </section>

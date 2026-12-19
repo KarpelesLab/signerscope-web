@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { site } from '@/site'
+import { useI18n } from '@/i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -8,7 +11,7 @@ import { site } from '@/site'
       <a :href="c.url" v-bind="c.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}">
         <span class="label mono">{{ c.label }}</span>
         <span class="handle">{{ c.handle }}</span>
-        <span class="note">{{ c.note }} →</span>
+        <span class="note">{{ t.contacts[c.note] }} →</span>
       </a>
     </li>
   </ul>

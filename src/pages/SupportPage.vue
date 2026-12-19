@@ -1,53 +1,28 @@
 <script setup lang="ts">
-import { fundingNeeds as costs, site } from '@/site'
+import { site } from '@/site'
+import { useI18n } from '@/i18n'
 import ContactList from '@/components/ContactList.vue'
 import BackerLogos from '@/components/BackerLogos.vue'
 
+const { t } = useI18n()
 
-const ways = [
-  {
-    title: 'GitHub Sponsors',
-    body: 'Monthly or one-time, by card. The simplest way for individuals and small teams.',
-    href: site.sponsorUrl,
-    action: 'Sponsor on GitHub',
-    external: true,
-  },
-  {
-    title: 'Crypto',
-    body: 'Bitcoin, Ethereum and other assets are welcome. Get in touch and we’ll send you an address to use.',
-    href: '#contact',
-    action: 'Ask for an address',
-    external: false,
-  },
-  {
-    title: 'Company sponsorship',
-    body: 'Wallet makers, exchanges, custodians: invoiced or one-off contributions of any size. Let’s talk about what fits.',
-    href: '#contact',
-    action: 'Get in touch',
-    external: false,
-  },
-  {
-    title: 'Devices',
-    body: 'Lend or donate genuine units of any wallet or signer, or anything you suspect has been tampered with. Every device added to the library makes the detector better.',
-    href: '#contact',
-    action: 'Offer a device',
-    external: false,
-  },
+// Where each "way to contribute" leads, in the order of support.ways in the language catalogs.
+const wayLinks = [
+  { href: site.sponsorUrl, external: true },
+  { href: '#contact', external: false },
+  { href: '#contact', external: false },
+  { href: '#contact', external: false },
 ]
 </script>
 
 <template>
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Support SignerScope</p>
-      <h1>Help every wallet owner check what’s inside.</h1>
-      <p class="lede">
-        Supply-chain implants are a problem for the whole hardware wallet ecosystem, whatever the
-        brand. The proof of concept works. Turning it into a certified device anyone can buy takes
-        funding, and we welcome new sponsors.
-      </p>
+      <p class="eyebrow">{{ t.support.eyebrow }}</p>
+      <h1>{{ t.support.title }}</h1>
+      <p class="lede">{{ t.support.lede }}</p>
       <div class="cta">
-        <a href="#contact" class="btn primary">Contact us</a>
+        <a href="#contact" class="btn primary">{{ t.support.contactUs }}</a>
         <a :href="site.sponsorUrl" class="btn" target="_blank" rel="noopener">GitHub Sponsors</a>
       </div>
     </div>
@@ -55,10 +30,10 @@ const ways = [
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Where the money goes</p>
-      <h2>From proof of concept to a device on the shelf.</h2>
+      <p class="eyebrow">{{ t.support.costsEyebrow }}</p>
+      <h2>{{ t.support.costsTitle }}</h2>
       <ul class="grid costs">
-        <li v-for="c in costs" :key="c.title">
+        <li v-for="(c, i) in t.fundingNeeds" :key="i">
           <h3>{{ c.title }}</h3>
           <p>{{ c.body }}</p>
         </li>
@@ -68,16 +43,16 @@ const ways = [
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Ways to contribute</p>
-      <h2>Pick whatever works for you.</h2>
+      <p class="eyebrow">{{ t.support.waysEyebrow }}</p>
+      <h2>{{ t.support.waysTitle }}</h2>
       <ul class="grid ways">
-        <li v-for="w in ways" :key="w.title">
+        <li v-for="(w, i) in t.support.ways" :key="i">
           <h3>{{ w.title }}</h3>
           <p>{{ w.body }}</p>
           <a
-            :href="w.href"
+            :href="wayLinks[i]?.href ?? '#contact'"
             class="more"
-            v-bind="w.external ? { target: '_blank', rel: 'noopener' } : {}"
+            v-bind="wayLinks[i]?.external ? { target: '_blank', rel: 'noopener' } : {}"
           >
             {{ w.action }} →
           </a>
@@ -89,40 +64,30 @@ const ways = [
   <section id="makers" class="section">
     <div class="wrap makers">
       <div>
-        <p class="eyebrow">For wallet makers</p>
-        <h2>Send us your wallets.</h2>
+        <p class="eyebrow">{{ t.support.makersEyebrow }}</p>
+        <h2>{{ t.support.makersTitle }}</h2>
       </div>
       <div class="prose">
-        <p>
-          SignerScope can only confirm that a device is genuine if it knows what a genuine unit looks
-          like. Send us every model and hardware revision you ship, and your customers will be able
-          to check that the device in their hands matches your design exactly.
-        </p>
-        <a href="#contact" class="btn primary">Arrange a shipment</a>
+        <p>{{ t.support.makersBody }}</p>
+        <a href="#contact" class="btn primary">{{ t.support.makersAction }}</a>
       </div>
     </div>
   </section>
 
   <section id="contact" class="section">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>Talk to Mark directly.</h2>
-      <p class="lede">
-        Questions, crypto addresses, company sponsorship or devices to send: reach out on whichever
-        channel you prefer.
-      </p>
+      <p class="eyebrow">{{ t.common.contact }}</p>
+      <h2>{{ t.common.talkToMark }}</h2>
+      <p class="lede">{{ t.support.contactLede }}</p>
       <ContactList />
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Current sponsors</p>
+      <p class="eyebrow">{{ t.common.currentSponsors }}</p>
       <BackerLogos />
-      <p class="independence">
-        Sponsors fund the work; they have no say in how SignerScope works or in what it reports.
-        Sponsors who wish to be named are listed on this site.
-      </p>
+      <p class="independence">{{ t.common.independence }} {{ t.support.named }}</p>
     </div>
   </section>
 </template>
