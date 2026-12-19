@@ -3,8 +3,10 @@
 export const site = {
   name: 'SignerScope',
   url: 'https://signerscope.com',
+  // Social preview card, one per language: public/og.png (English) and public/og.<locale>.png.
   // Bump ?v= after changing the image so social networks fetch it again.
   ogImage: '/og.png?v=2',
+  ogImageLocalized: (locale: string) => `/og.${locale}.png?v=1`,
   sponsorUrl: 'https://github.com/sponsors/KarpelesLab',
   contacts: [
     { label: 'X', handle: '@MagicalTux', url: 'https://x.com/MagicalTux', note: 'x' },
@@ -61,4 +63,8 @@ export const explainer = {
     src: `/video/implant-explainer.${v.lang}.mp4?v=1`,
     poster: `/video/poster.${v.lang}.webp?v=1`,
   })) as ExplainerVideo[],
+}
+
+export function ogImagePath(locale: string) {
+  return locale === 'en' ? site.ogImage : site.ogImageLocalized(locale)
 }
