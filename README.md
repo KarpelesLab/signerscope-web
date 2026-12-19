@@ -19,6 +19,9 @@ npm run preview    # serve dist/
 ```
 src/site.ts            links and names used across the site
 src/i18n/              language catalogs (en.ts is the reference) and locale helpers
+src/seo.ts             head tags and structured data per route, for the prerender and the browser
+scripts/prerender.mjs  renders every page in every language to static HTML, writes the sitemap
+scripts/og/            generator for the social preview images (public/og*.png)
 src/pages/             routed pages (HomePage, NotFoundPage)
 src/components/        header, footer, the sweep chart
 src/assets/main.css    design tokens (dark/light) and global styles
@@ -34,7 +37,12 @@ current language).
 
 To add a language: copy `en.ts` to `<code>.ts` and translate it, then add the code to `locales` and
 `loaders` in `src/i18n/index.ts`. The routes, prerendered pages, `hreflang` tags, sitemap and the
-header language menu follow from that list.
+header language menu follow from that list. Then generate its social preview image with
+`node scripts/og/build.mjs` (see `scripts/og/README.md`).
+
+Head tags (title, canonical, `hreflang`, Open Graph, JSON-LD) come from one list in `src/seo.ts`.
+The prerender writes them into each page marked with `data-head`, and the browser updates those
+same tags on navigation, so add new tags there and not in `index.html`.
 
 ## Deploy
 
