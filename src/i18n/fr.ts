@@ -4,14 +4,14 @@ const fr: Messages = {
   meta: {
     pages: {
       home: {
-        title: 'SignerScope : détecteur d’implants espions de hardware wallets',
+        title: 'SignerScope : détecteur d’implant espion pour hardware wallet',
         description:
-          'SignerScope est un détecteur RF open hardware qui repère les implants espions cachés dans les hardware wallets, en révélant l’antenne LTE qu’ils dissimulent.',
+          'SignerScope, détecteur RF open hardware, repère les implants espions cellulaires des hardware wallets (portefeuilles matériels) à leur antenne 4G/LTE cachée.',
       },
       support: {
         title: 'Soutenir le projet',
         description:
-          'Aidez SignerScope, détecteur d’implants espions pour hardware wallets, à devenir un appareil certifié. Sponsorisez via GitHub, en crypto ou directement.',
+          'Aidez SignerScope, détecteur d’implants espions pour hardware wallets, à passer de la preuve de concept à l’appareil certifié : GitHub, crypto ou en direct.',
       },
       about: {
         title: 'À propos',
@@ -21,13 +21,13 @@ const fr: Messages = {
       'sponsor-intro': {
         title: 'Présentation aux sponsors',
         description:
-          'Comment sponsoriser SignerScope, le détecteur d’implants espions pour tous les hardware wallets : ce que cela finance, comment cela se passe et comment nous contacter.',
+          'Sponsoriser SignerScope, le détecteur d’implants espions pour tous les hardware wallets : ce que cela finance, comment cela se passe, comment nous contacter.',
       },
       'not-found': { title: 'Page introuvable', description: '' },
     },
     tagline: 'Trouvez l’antenne qui ne devrait pas être là',
     videoDescription:
-      'Comment un hardware wallet piégé, équipé d’un modem LTE caché, peut livrer sa phrase de récupération, son code PIN et ses écrans à un attaquant.',
+      'Comment un hardware wallet piégé, équipé d’un modem 4G/LTE caché, peut livrer sa phrase de récupération, son code PIN et ses écrans à un attaquant.',
   },
 
   common: {
@@ -81,7 +81,7 @@ const fr: Messages = {
     },
     {
       title: 'Équipement de test',
-      body: 'Des instruments RF pour caractériser le balayage embarqué et vérifier chaque unité par rapport à une référence connue.',
+      body: 'Des instruments RF pour caractériser le balayage embarqué et vérifier chaque exemplaire par rapport à une référence connue.',
     },
     {
       title: 'Chaque wallet, chaque révision',
@@ -97,14 +97,14 @@ const fr: Messages = {
     hero: {
       status: 'Preuve de concept validée · appareil en développement',
       title: 'Trouvez l’antenne qui ne devrait pas être là.',
-      lede: 'SignerScope est un outil de laboratoire open hardware qui vérifie qu’un hardware wallet ne cache pas d’implant cellulaire. Glissez le wallet dans l’appareil, appuyez sur un bouton et lisez la réponse : un voyant vert ou rouge, avec le détail à l’écran. En coulisses, il balaie les bandes LTE à la recherche de l’étroit creux d’absorption que laisse l’antenne accordée d’un implant.',
+      lede: 'SignerScope est un outil d’établi open hardware qui vérifie qu’un hardware wallet (portefeuille matériel) ne cache pas d’implant cellulaire. Glissez le wallet dans l’appareil, appuyez sur un bouton et lisez la réponse : un voyant vert ou rouge, avec le détail à l’écran. En coulisses, il balaie les bandes LTE (4G) à la recherche de l’étroit creux d’absorption que laisse l’antenne accordée d’un implant.',
       how: 'Fonctionnement',
       results: 'Voir les résultats',
     },
     threat: {
       eyebrow: 'La menace',
       title: 'Un modem caché dans le boîtier.',
-      p1: 'Un implant introduit dans la chaîne d’approvisionnement peut ajouter un modem LTE à un hardware wallet et offrir à un attaquant un canal caché pour sortir du seul appareil censé rester hors ligne. Pour joindre une antenne-relais, ce modem a besoin d’une antenne, et une antenne est une structure résonante qu’un appareil authentique ne possède pas.',
+      p1: 'Un implant introduit lors d’une attaque de la chaîne d’approvisionnement (supply chain) peut ajouter un modem LTE à un hardware wallet et offrir à un attaquant un canal caché pour sortir du seul appareil censé rester hors ligne. Pour joindre une antenne-relais, ce modem a besoin d’une antenne, et une antenne est une structure résonante qu’un appareil authentique ne possède pas.',
       p2: 'Le cuivre propre au wallet (batterie, plan de masse, antenne Bluetooth, bobine NFC) modifie la façon dont la RF le traverse, mais de manière large et progressive. Une antenne accordée absorbe nettement à sa résonance. C’est cette différence que SignerScope recherche.',
     },
     how: {
@@ -112,8 +112,8 @@ const fr: Messages = {
       title: 'Ni VNA, ni câbles, ni positionnement délicat.',
       steps: [
         {
-          title: 'Glissez-le',
-          body: 'Le wallet se place dans une cellule TEM ouverte : un septum métallique maintenu à 20 mm au-dessus d’un plan de masse, avec une rampe effilée à chaque extrémité. Elle établit un champ quasi uniforme sur une zone de test de 80 × 80 mm : le résultat dépend donc à peine de l’endroit où l’appareil est posé.',
+          title: 'Insérez-le',
+          body: 'Le wallet se place dans une cellule TEM ouverte : un septum métallique maintenu à 20 mm au-dessus d’un plan de masse, avec une rampe en biseau à chaque extrémité. Elle établit un champ quasi uniforme sur une zone de test de 80 × 80 mm : le résultat dépend donc à peine de l’endroit où l’appareil est posé.',
         },
         {
           title: 'Balayez',
@@ -121,14 +121,14 @@ const fr: Messages = {
         },
         {
           title: 'Lisez le verdict',
-          body: 'L’antenne accordée d’un implant absorbe de l’énergie à sa résonance et laisse un creux étroit. Les batteries, les blindages et l’électronique du wallet ne font que décaler le balayage de façon large. Vert ou rouge sur la LED, le détail à l’écran.',
+          body: 'L’antenne accordée d’un implant absorbe de l’énergie à sa résonance et laisse un creux étroit. Les batteries, les blindages et l’électronique du wallet ne font que décaler la courbe sur une large bande. Vert ou rouge sur la LED, le détail à l’écran.',
         },
       ],
       ruleEyebrow: 'La règle de détection',
       ruleNote:
         'Aucun wallet de référence nécessaire. Les profils de wallets connus ajoutent une seconde vérification.',
       rule: [
-        ['Référence', 'balayage du wallet − balayage de la cellule vide'],
+        ['Ligne de base', 'balayage du wallet − balayage de la cellule vide'],
         ['Aplanir', 'soustraire une médiane glissante de 200 MHz'],
         ['Rechercher', '1,00 – 1,45 GHz'],
         ['Signaler', 'creux ≥ 0,45 dB de profondeur, 10 – 60 MHz de large'],
@@ -157,7 +157,7 @@ const fr: Messages = {
         },
       ],
       caveat:
-        'Ces mesures fixent l’objectif pour l’appareil : un balayage de 800 à 1600 MHz avec au plus 0,05 dB de bruit par point. L’appareil sera caractérisé sur beaucoup plus d’unités avant sa sortie.',
+        'Ces mesures fixent l’objectif pour l’appareil : un balayage de 800 à 1600 MHz avec au plus 0,05 dB de bruit par point. L’appareil sera caractérisé sur beaucoup plus d’exemplaires avant sa sortie.',
     },
     goal: {
       eyebrow: 'L’objectif',
@@ -192,7 +192,7 @@ const fr: Messages = {
         'Dessous de la carte rev 0.3 avec le synthétiseur RF, le détecteur logarithmique, l’ADC et le module Raspberry Pi Pico 2',
       bottomCaption: 'Dessous : tous les composants sont ici',
       specs: [
-        ['Carte', '200 × 216 mm, 4 couches. La RF traverse par des vias blindés : aucun câble.'],
+        ['Carte', '200 × 216 mm, 4 couches. La RF traverse la carte par des vias entourés d’une barrière de vias de masse : aucun câble.'],
         [
           'Chaîne du signal',
           'Synthétiseur ADF4351 → atténuateur 10 dB → cellule → atténuateur 6 dB → détecteur logarithmique AD8318 → ADC 16 bits ADS1115',
@@ -340,7 +340,7 @@ const fr: Messages = {
       },
       {
         title: 'Ouvert une fois finalisé',
-        body: 'Les schémas, le firmware et les données de test seront publiés en open hardware une fois la conception figée.',
+        body: 'Les schémas, le firmware et les données de test seront publiés en open hardware (matériel libre) une fois la conception figée.',
       },
     ],
     credits:
@@ -351,7 +351,7 @@ const fr: Messages = {
   sponsorIntro: {
     eyebrow: 'Présentation aux sponsors',
     title: 'Sponsoriser SignerScope',
-    lede: 'SignerScope est un appareil de table simple qui détecte les antennes cachées, signe révélateur d’un implant espion cellulaire, dans n’importe quel hardware wallet ou signer. Glissez l’appareil, appuyez sur un bouton, lisez un voyant vert ou rouge. La preuve de concept est faite ; nous construisons maintenant l’appareil et avons besoin de sponsors pour le mettre sur le marché.',
+    lede: 'SignerScope est un appareil d’établi tout simple qui détecte les antennes cachées, signe révélateur d’un implant espion cellulaire, dans n’importe quel hardware wallet ou signer. Insérez l’appareil, appuyez sur un bouton, lisez un voyant vert ou rouge. La preuve de concept est faite ; nous construisons maintenant l’appareil et avons besoin de sponsors pour le mettre sur le marché.',
     talk: 'Parlons-en',
     watch: 'Voir la vidéo explicative',
     whyEyebrow: 'Pourquoi c’est important',
