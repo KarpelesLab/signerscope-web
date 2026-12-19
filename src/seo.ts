@@ -65,9 +65,11 @@ function websiteNode(locale: Locale, m: Messages) {
   }
 }
 
+const founderInline = { '@type': 'Person', name: site.founder.name, sameAs: [site.founder.x] }
+
 function homeGraph(locale: Locale, m: Messages) {
   return [
-    orgNode({ '@type': 'Person', name: site.founder.name, sameAs: [site.founder.x] }),
+    orgNode(founderInline),
     websiteNode(locale, m),
     ...explainer.videos.map((v) => ({
       '@type': 'VideoObject',
@@ -109,14 +111,10 @@ function pageGraph(page: 'support' | 'about', locale: Locale, m: Messages) {
       { '@type': 'ListItem', position: 2, name: title, item: url },
     ],
   }
-  if (!about) return [webPage, breadcrumb, websiteNode(locale, m), orgNode({ '@id': founderId })]
-  const founder = {
-    '@type': 'Person',
-    '@id': founderId,
-    name: site.founder.name,
-    sameAs: [site.founder.x],
-    worksFor: { '@id': orgId },
-  }
+  if (!about) return [webPage, breadcrumb, websiteNode(locale, m), orgNode(founderInline)]
+  // The About page is about the organization and the person behind it: the founder gets a
+  // node of their own.
+  const founder = { ...founderInline, '@id': founderId, worksFor: { '@id': orgId } }
   return [webPage, breadcrumb, websiteNode(locale, m), orgNode({ '@id': founderId }), founder]
 }
 
